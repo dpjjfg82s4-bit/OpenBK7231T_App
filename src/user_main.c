@@ -72,6 +72,11 @@ extern void WFI(void);
 #include "hal_adc.h"
 #endif
 
+//implement BLE GATT server to support BLE by dpjjfg82s4-bit
+extern void OBK_BLE_Init(void);
+extern void OBK_BLE_SyncChannelToPhone(void);
+
+
 int g_secondsElapsed = 0;
 // open access point after this number of seconds
 int g_openAP = 0;
@@ -738,6 +743,15 @@ float g_wifi_temperature = 0;
 static byte g_secondsSpentInLowMemoryWarning = 0;
 void Main_OnEverySecond()
 {
+//implement BLE GATT server to support BLE by dpjjfg82s4-bit
+if (g_secondsElapsed == 5) {
+    OBK_BLE_Init();
+}
+	
+OBK_BLE_SyncChannelToPhone();
+
+	
+
 #if PLATFORM_W600 || PLATFORM_W800
 #define TimeOut_t xTimeOutType 
 #endif
